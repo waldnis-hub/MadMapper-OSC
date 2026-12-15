@@ -1,0 +1,5 @@
+<GMA3 DataVersion="0.1.62.0">
+    <UserPlugin Name="MadMapper OSC" Version="1.6.0" Path="/MadMapperOSC">
+        <ComponentLua Name="MadMapperOSC" FileName="madmapper_osc.lua" />
+    </UserPlugin>
+</GMA3>

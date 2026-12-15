@@ -1,0 +1,15 @@
+# build output and local archive - not in the repository
+replaced-*/
+docs/pages/
+tests/last_run.txt
+tests/run*.txt
+tests/cell-nav-test.json
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

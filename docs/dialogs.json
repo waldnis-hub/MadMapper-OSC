@@ -1,0 +1,897 @@
+{
+  "version": "1.6",
+  "title": "MadMapper OSC",
+  "component": "MadMapperOSC",
+  "checks": 194,
+  "harness_failures": 0,
+  "size": 46450,
+  "lines": 1217,
+  "functions": [
+    "back",
+    "bank",
+    "bank_block",
+    "bank_known",
+    "bank_number",
+    "bank_stop_addr",
+    "bank_tag",
+    "black",
+    "black_off",
+    "black_on",
+    "build_checked",
+    "clean_macros",
+    "conductor_addr",
+    "conductor_play",
+    "conductor_stop",
+    "cue_addr",
+    "cue_command",
+    "current_addr",
+    "error_card",
+    "fire_cue",
+    "get_num",
+    "get_str",
+    "go",
+    "grid",
+    "grid_addr",
+    "help_lines",
+    "help_page",
+    "info_page",
+    "kill",
+    "label_for",
+    "line_problem",
+    "macro_is_ours",
+    "macro_line",
+    "macro_plan",
+    "main_menu",
+    "master",
+    "name_key",
+    "name_known",
+    "name_used",
+    "names_for",
+    "names_var",
+    "new_macro",
+    "new_macro_box",
+    "next_cue_number",
+    "next_task",
+    "opacity",
+    "osc_id",
+    "osc_line",
+    "osc_text",
+    "pad_lines",
+    "pause",
+    "port",
+    "prev_task",
+    "read_cues",
+    "request_names",
+    "scan",
+    "seen_add",
+    "seen_var",
+    "send",
+    "set_bank",
+    "set_num",
+    "set_str",
+    "setup_page",
+    "stop",
+    "stop_all_addr",
+    "surface",
+    "task_addr",
+    "task_start",
+    "tasks_addr",
+    "test_off",
+    "test_on",
+    "test_page",
+    "trigger",
+    "vis",
+    "write_macros"
+  ],
+  "sections": [
+    {
+      "name": "OSC",
+      "line": 35,
+      "end": 41,
+      "lines": 7
+    },
+    {
+      "name": "fixed macro numbers",
+      "line": 42,
+      "end": 65,
+      "lines": 24
+    },
+    {
+      "name": "the show's shape (verified)",
+      "line": 66,
+      "end": 113,
+      "lines": 48
+    },
+    {
+      "name": "settings (user variables, so the desk can change them)",
+      "line": 114,
+      "end": 194,
+      "lines": 81
+    },
+    {
+      "name": "addresses (pure, so the harness can assert them)",
+      "line": 195,
+      "end": 221,
+      "lines": 27
+    },
+    {
+      "name": "OSC text",
+      "line": 222,
+      "end": 257,
+      "lines": 36
+    },
+    {
+      "name": "looks and transport",
+      "line": 258,
+      "end": 362,
+      "lines": 105
+    },
+    {
+      "name": "surfaces",
+      "line": 363,
+      "end": 401,
+      "lines": 39
+    },
+    {
+      "name": "master",
+      "line": 402,
+      "end": 409,
+      "lines": 8
+    },
+    {
+      "name": "cue names",
+      "line": 410,
+      "end": 504,
+      "lines": 95
+    },
+    {
+      "name": "cues on the desk",
+      "line": 505,
+      "end": 553,
+      "lines": 49
+    },
+    {
+      "name": "macro pool reading",
+      "line": 554,
+      "end": 690,
+      "lines": 137
+    },
+    {
+      "name": "the fixed macro plan",
+      "line": 691,
+      "end": 846,
+      "lines": 156
+    },
+    {
+      "name": "dialogs",
+      "line": 847,
+      "end": 867,
+      "lines": 21
+    },
+    {
+      "name": "pages",
+      "line": 868,
+      "end": 1217,
+      "lines": 350
+    }
+  ],
+  "macros": [
+    {
+      "number": 988,
+      "label": "MM KILL ALL",
+      "command": "SendOSC 1 \"/master/master_video_level,f,0.000\"\nSendOSC 1 \"/master/master_dmx_level,f,0.000\"\nSendOSC 1 \"/master/master_audio_level,f,0.000\"\nSendOSC 1 \"/show/stop_all,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/master/master_video_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_dmx_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_audio_level,f,0.000\"",
+        "SendOSC 1 \"/show/stop_all,i,1\""
+      ]
+    },
+    {
+      "number": 989,
+      "label": "MM GO",
+      "command": "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_next_task,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_next_task,i,1\""
+      ]
+    },
+    {
+      "number": 990,
+      "label": "MM BACK",
+      "command": "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_previous_task,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_previous_task,i,1\""
+      ]
+    },
+    {
+      "number": 991,
+      "label": "MM PAUSE",
+      "command": "SendOSC 1 \"/show/T-0/by_cell/task_current/scenes_1/pause,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/by_cell/task_current/scenes_1/pause,i,1\""
+      ]
+    },
+    {
+      "number": 992,
+      "label": "MM STOP",
+      "command": "SendOSC 1 \"/show/T-0/stop_all,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/stop_all,i,1\""
+      ]
+    },
+    {
+      "number": 993,
+      "label": "MM NEXT TASK",
+      "command": "SendOSC 1 \"/show/T-0/tasks/start_next,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/tasks/start_next,i,1\""
+      ]
+    },
+    {
+      "number": 994,
+      "label": "MM PREV TASK",
+      "command": "SendOSC 1 \"/show/T-0/tasks/start_previous,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/T-0/tasks/start_previous,i,1\""
+      ]
+    },
+    {
+      "number": 995,
+      "label": "MM TEST ON",
+      "command": "SendOSC 1 \"/master/test_pattern,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/master/test_pattern,i,1\""
+      ]
+    },
+    {
+      "number": 996,
+      "label": "MM TEST OFF",
+      "command": "SendOSC 1 \"/master/test_pattern,i,0\"",
+      "lines": [
+        "SendOSC 1 \"/master/test_pattern,i,0\""
+      ]
+    },
+    {
+      "number": 997,
+      "label": "MM COND PLAY",
+      "command": "SendOSC 1 \"/show/Conductor-1/conductor/play_from_beginning,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/Conductor-1/conductor/play_from_beginning,i,1\""
+      ]
+    },
+    {
+      "number": 998,
+      "label": "MM COND STOP",
+      "command": "SendOSC 1 \"/show/Conductor-1/conductor/stop,i,1\"",
+      "lines": [
+        "SendOSC 1 \"/show/Conductor-1/conductor/stop,i,1\""
+      ]
+    },
+    {
+      "number": 999,
+      "label": "MM BLACK OFF",
+      "command": "SendOSC 1 \"/master/master_video_level,f,1.000\"\nSendOSC 1 \"/master/master_dmx_level,f,1.000\"\nSendOSC 1 \"/master/master_audio_level,f,1.000\"",
+      "lines": [
+        "SendOSC 1 \"/master/master_video_level,f,1.000\"",
+        "SendOSC 1 \"/master/master_dmx_level,f,1.000\"",
+        "SendOSC 1 \"/master/master_audio_level,f,1.000\""
+      ]
+    }
+  ],
+  "ranges": {
+    "plan_from": 988,
+    "plan_to": 999,
+    "clean_from": 871,
+    "clean_to": 999,
+    "cue_from": 1001,
+    "cue_to": 2299
+  },
+  "surfaces": [
+    {
+      "key": "TX1",
+      "label": "TX1",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX1"
+    },
+    {
+      "key": "TX2",
+      "label": "TX2",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX2"
+    },
+    {
+      "key": "TX3",
+      "label": "TX3",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX3"
+    },
+    {
+      "key": "TX4",
+      "label": "TX4",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX4"
+    },
+    {
+      "key": "TX5",
+      "label": "TX5",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX5"
+    },
+    {
+      "key": "TX6",
+      "label": "TX6",
+      "group": "TRACKS_ALL",
+      "base": "/surfaces/Tracks_-_ALL/TX6"
+    },
+    {
+      "key": "T1",
+      "label": "T1",
+      "group": "TOTEMS_ALL",
+      "base": "/surfaces/Totems_-_ALL/T1"
+    },
+    {
+      "key": "T2",
+      "label": "T2",
+      "group": "TOTEMS_ALL",
+      "base": "/surfaces/Totems_-_ALL/T2"
+    },
+    {
+      "key": "SC-1",
+      "label": "SC-1",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-1"
+    },
+    {
+      "key": "SC-2",
+      "label": "SC-2",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-2"
+    },
+    {
+      "key": "SC-3",
+      "label": "SC-3",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-3"
+    },
+    {
+      "key": "SC-4",
+      "label": "SC-4",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-4"
+    },
+    {
+      "key": "SC-5",
+      "label": "SC-5",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-5"
+    },
+    {
+      "key": "SC-6",
+      "label": "SC-6",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/SC-6"
+    },
+    {
+      "key": "ST-1",
+      "label": "ST-1",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-1"
+    },
+    {
+      "key": "ST-2",
+      "label": "ST-2",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-2"
+    },
+    {
+      "key": "ST-3",
+      "label": "ST-3",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-3"
+    },
+    {
+      "key": "ST-4",
+      "label": "ST-4",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-4"
+    },
+    {
+      "key": "ST-5",
+      "label": "ST-5",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-5"
+    },
+    {
+      "key": "ST-6",
+      "label": "ST-6",
+      "group": "SCREENS_ALL",
+      "base": "/surfaces/Screens_-_ALL/ST-6"
+    },
+    {
+      "key": "TX",
+      "label": "TX (video)",
+      "group": "VIDEO_ALL",
+      "base": "/surfaces/VIDEO_-_ALL/TX"
+    },
+    {
+      "key": "TT",
+      "label": "TT (video)",
+      "group": "VIDEO_ALL",
+      "base": "/surfaces/VIDEO_-_ALL/TT"
+    }
+  ],
+  "groups": [
+    {
+      "key": "TRACKS_ALL",
+      "label": "TRACKS ALL",
+      "base": "/surfaces/Tracks_-_ALL"
+    },
+    {
+      "key": "TOTEMS_ALL",
+      "label": "TOTEMS ALL",
+      "base": "/surfaces/Totems_-_ALL"
+    },
+    {
+      "key": "SCREENS_ALL",
+      "label": "SCREENS ALL",
+      "base": "/surfaces/Screens_-_ALL"
+    },
+    {
+      "key": "VIDEO_ALL",
+      "label": "VIDEO ALL",
+      "base": "/surfaces/VIDEO_-_ALL"
+    }
+  ],
+  "banks": [
+    "T-0",
+    "T-1",
+    "T-2",
+    "T-3",
+    "T-4",
+    "T-5",
+    "T-6",
+    "T-7",
+    "T-8",
+    "T-9",
+    "T-10",
+    "T-11"
+  ],
+  "dialogs": {
+    "menu": {
+      "title": "MadMapper OSC V1.6",
+      "message": "OSC line 1 · port 8000 · UDP · IP range \n                                        \nevery macro is an OSC line              \n                                        \nDESK · Setup > In & Out > OSC           \n  Output ON · Line 1 · UDP · port 8000  \n  Prefix empty · Dest IP = the MM PC    \n  Interface and destination, same net   \n                                        \nMADMAPPER · Preferences > OSC / MIDI    \n  OSC in 8000 · UDP · OSCQuery too      \n                                        \nWHY NOTHING ARRIVES, in order           \n  cables · MM running · OSC in 8000     \n  desk line right · port free · firewall",
+      "icon": "object_settings",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Test OSC"
+        },
+        {
+          "value": 2,
+          "name": "Build macros"
+        },
+        {
+          "value": 3,
+          "name": "New macro"
+        },
+        {
+          "value": 4,
+          "name": "Setup"
+        },
+        {
+          "value": 5,
+          "name": "Info"
+        },
+        {
+          "value": 0,
+          "name": "Close"
+        }
+      ],
+      "inputs": []
+    },
+    "setup": {
+      "title": "MadMapper OSC - setup",
+      "message": "Bank T-0 · OSC line 1 · port 8000",
+      "icon": "object_settings",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Bank"
+        },
+        {
+          "value": 2,
+          "name": "OSC line"
+        },
+        {
+          "value": 3,
+          "name": "Clean"
+        },
+        {
+          "value": 4,
+          "name": "Help"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "help": {
+      "title": "MadMapper OSC - help",
+      "message": "HELP · MadMapper OSC V1.6               \n                                        \nDESK · Setup > In & Out > OSC           \n  Output ON · Line 1 · UDP · port 8000  \n  Prefix empty · Dest IP = the MM PC    \n  Interface and destination, same net   \n                                        \nMADMAPPER · Preferences > OSC / MIDI    \n  OSC in 8000 · UDP · OSCQuery too      \n                                        \nWHY NOTHING ARRIVES, in order           \n  cables · MM running · OSC in 8000     \n  desk line right · port free · firewall",
+      "icon": "object_help",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Close"
+        },
+        {
+          "value": 2,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "info": {
+      "title": "MadMapper OSC - info",
+      "message": "\nMadMapper OSC V1.6\ngrandMA3 OSC for MadMapper 6\n\nSource, issues, updates:\nhttps://github.com/waldnis-hub/MadMapper-OSC\n\nMIT · Waldnis\n",
+      "icon": "object_help",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Close"
+        },
+        {
+          "value": 2,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "test_intro": {
+      "title": "MadMapper OSC - test OSC",
+      "message": "Sends /master/test_pattern,i,1 to\nline 1 · port 8000\n\nMadMapper must be running. The pattern\nappears in its preview window.",
+      "icon": "object_led",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Test"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "new_macro": {
+      "title": "MadMapper OSC - new macro",
+      "message": "Bank\n  the MadMapper scene bank, e.g. T-11\n\nName\n  the cue's name as it is in MadMapper,\n  e.g. WIT or KILL MM",
+      "icon": "object_led",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Please"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": [
+        {
+          "name": "Bank",
+          "value": "T-0",
+          "max": 16
+        },
+        {
+          "name": "Name",
+          "value": "",
+          "max": 40
+        }
+      ]
+    },
+    "new_macro_invalid": {
+      "title": "MadMapper OSC - try again",
+      "message": "Need both:\n  Bank like T-11\n  Name like WIT",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "OK"
+        }
+      ],
+      "inputs": []
+    },
+    "new_macro_exists": {
+      "title": "MadMapper OSC - exists",
+      "message": "Bank T-11 · WIT\nalready has macro 2101\n\nDelete that macro first.",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "OK"
+        }
+      ],
+      "inputs": []
+    },
+    "new_macro_gate": {
+      "title": "MadMapper OSC - new macro",
+      "message": "bank 'T-99' and cue 'WIT' are not\na name MadMapper reported.\n\nPlease = create the macro anyway - fix the\n         name in MadMapper before running it.\nBack   = correct the typing.",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Please"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "macro_written": {
+      "title": "MadMapper OSC - macro written",
+      "message": "2101  T11 KILL MM\n\n/show/T-11/by_name/KILL_MM/play_from_beginning",
+      "icon": "object_led",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "OK"
+        }
+      ],
+      "inputs": []
+    },
+    "test_question": {
+      "title": "MadMapper OSC - test OSC",
+      "message": "Desk side: line not readable, nothing checked.\n\nIs the test pattern showing\nin MadMapper?",
+      "icon": "object_led",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Yes"
+        },
+        {
+          "value": 2,
+          "name": "No"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "test_offer": {
+      "title": "MadMapper OSC - test OSC",
+      "message": "Ca roule!\n\nWrite the 12 macros now?",
+      "icon": "object_led",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Build macros"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "test_no": {
+      "title": "MadMapper OSC - no answer",
+      "message": "No pattern came back from MadMapper.\n\n 1  MadMapper running?\n 2  its OSC input port 8000\n 3  firewall (Help 3)\n 4  another program holding 8000\n 5  Dans le doute, reboot!",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Help"
+        },
+        {
+          "value": 0,
+          "name": "Back"
+        }
+      ],
+      "inputs": []
+    },
+    "build_prompt": {
+      "title": "MadMapper OSC - macros exist",
+      "message": "1 of ours, 1 not ours, in\n871-999 and 1001-2299.\n\nBuild overwrites them. Clean deletes only ours.",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Build"
+        },
+        {
+          "value": 2,
+          "name": "Clean"
+        },
+        {
+          "value": 0,
+          "name": "Cancel"
+        }
+      ],
+      "inputs": []
+    },
+    "clean_prompt": {
+      "title": "MadMapper OSC - clean",
+      "message": "Delete 1 macro(s) written by this plugin or its\npredecessors, in 871-999 and 1001-2299?\n\nLeft alone (not this plugin's): 900\n\nThis does not touch MadMapper.",
+      "icon": "object_delete",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "Delete"
+        },
+        {
+          "value": 0,
+          "name": "Cancel"
+        }
+      ],
+      "inputs": []
+    },
+    "build_failed": {
+      "title": "MadMapper OSC - build failed",
+      "message": "Build stopped before it finished.\n\nthe pool refused the store",
+      "icon": "object_warning",
+      "buttons": [
+        {
+          "value": 1,
+          "name": "OK"
+        }
+      ],
+      "inputs": []
+    }
+  },
+  "addresses": [
+    {
+      "key": "kill",
+      "what": "KILL ALL (988): three masters to 0, then /show/stop_all",
+      "sent": [
+        "SendOSC 1 \"/master/master_video_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_dmx_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_audio_level,f,0.000\"",
+        "SendOSC 1 \"/show/stop_all,i,1\""
+      ]
+    },
+    {
+      "key": "go_first",
+      "what": "GO (989): MadMapper's next cell in the working bank",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_next_task,i,1\""
+      ]
+    },
+    {
+      "key": "go_bank",
+      "what": "the same GO after the bank is set to T-5",
+      "sent": [
+        "SendOSC 1 \"/show/T-5/by_cell/start_cell_on_next_task,i,1\""
+      ]
+    },
+    {
+      "key": "back",
+      "what": "BACK (990): the previous cell",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/by_cell/start_cell_on_previous_task,i,1\""
+      ]
+    },
+    {
+      "key": "pause",
+      "what": "PAUSE (991): what is playing, paused",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/by_cell/task_current/scenes_1/pause,i,1\""
+      ]
+    },
+    {
+      "key": "pause_none",
+      "what": "PAUSE with nothing started - task_current",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/by_cell/task_current/scenes_1/pause,i,1\""
+      ]
+    },
+    {
+      "key": "stop",
+      "what": "STOP (992): the working bank stops",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/stop_all,i,1\""
+      ]
+    },
+    {
+      "key": "next_task",
+      "what": "NEXT TASK (993)",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/tasks/start_next,i,1\""
+      ]
+    },
+    {
+      "key": "prev_task",
+      "what": "PREV TASK (994)",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/tasks/start_previous,i,1\""
+      ]
+    },
+    {
+      "key": "task_7",
+      "what": "task 7 started by number",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/tasks/by_number/7/start,i,1\""
+      ]
+    },
+    {
+      "key": "test_on",
+      "what": "TEST ON (995)",
+      "sent": [
+        "SendOSC 1 \"/master/test_pattern,i,1\""
+      ]
+    },
+    {
+      "key": "test_off",
+      "what": "TEST OFF (996)",
+      "sent": [
+        "SendOSC 1 \"/master/test_pattern,i,0\""
+      ]
+    },
+    {
+      "key": "cond_play",
+      "what": "COND PLAY (997)",
+      "sent": [
+        "SendOSC 1 \"/show/Conductor-1/conductor/play_from_beginning,i,1\""
+      ]
+    },
+    {
+      "key": "cond_stop",
+      "what": "COND STOP (998)",
+      "sent": [
+        "SendOSC 1 \"/show/Conductor-1/conductor/stop,i,1\""
+      ]
+    },
+    {
+      "key": "black_off",
+      "what": "BLACK OFF (999): the three masters back to 1.000",
+      "sent": [
+        "SendOSC 1 \"/master/master_video_level,f,1.000\"",
+        "SendOSC 1 \"/master/master_dmx_level,f,1.000\"",
+        "SendOSC 1 \"/master/master_audio_level,f,1.000\""
+      ]
+    },
+    {
+      "key": "black_on",
+      "what": "BLACK ON (not a macro): the same three masters to 0",
+      "sent": [
+        "SendOSC 1 \"/master/master_video_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_dmx_level,f,0.000\"",
+        "SendOSC 1 \"/master/master_audio_level,f,0.000\""
+      ]
+    },
+    {
+      "key": "tx1_vis",
+      "what": "TX1 visible on, live",
+      "sent": [
+        "SendOSC 1 \"/surfaces/Tracks_-_ALL/TX1/visible,i,1\""
+      ]
+    },
+    {
+      "key": "opacity",
+      "what": "TX1 opacity 0.5, live",
+      "sent": [
+        "SendOSC 1 \"/surfaces/Tracks_-_ALL/TX1/opacity,f,0.500\""
+      ]
+    },
+    {
+      "key": "level",
+      "what": "master_level 0.5, live",
+      "sent": [
+        "SendOSC 1 \"/master/master_level,f,0.500\""
+      ]
+    },
+    {
+      "key": "cue",
+      "what": "a cue macro written by New cue",
+      "sent": [
+        "SendOSC 1 \"/show/T-0/by_cell/task_3/cues_7/play_from_beginning,i,1\""
+      ]
+    }
+  ]
+}

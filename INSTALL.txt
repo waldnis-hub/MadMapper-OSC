@@ -1,0 +1,83 @@
+MadMapper OSC  V1.6   grandMA3 2.5.1 -> MadMapper 6.2.2, one plugin
+====================================================================
+
+WHAT IT IS
+  One plugin component (MadMapperOSC) that writes grandMA3 macros which send plain
+  OSC lines to MadMapper 6.2.2: transport, tasks, cues, surfaces, master levels and
+  the test pattern. No Lua runs in the macros; each macro is a SendOSC command.
+
+REQUIREMENTS
+  grandMA3 onPC 2.5.1 (or a console on 2.5.1)
+  MadMapper 6.2.2 with OSC input on port 8000
+  Both machines on the same subnet
+  MadMapper reverts to OSC 8100 on restart, and onPC instances bind 8100 too:
+  keep 8100 clear, pin MadMapper to 8000.
+
+INSTALL (3 minutes)
+  1. Copy plugin/MadMapperOSC.xml and the plugin/MadMapperOSC/ folder into
+     gma3_library/datapools/plugins/  (or K:\grandMA3\gma3_library\datapools\plugins\)
+  2. Import the DESCRIPTOR MadMapperOSC.xml into an empty plugin pool slot.
+     Never import the component XML: the desk does not refresh a plugin that was
+     imported with embedded code. Importing onto an occupied slot opens an
+     Overwrite/Merge/Cancel dialog that also blocks the command line - delete the
+     plugin first, then import into the free slot.
+  3. Run the plugin, press "Build macros".
+  4. After any re-import: close the plugin window, then fire macro 800
+     (ReloadAllPlugins). It is skipped while the plugin is running, and with a
+     message box open it reports OK without reloading anything.
+
+DESK SIDE
+  Setup > In & Out > OSC
+    Output ON, Line 1, UDP, port 8000, Prefix empty
+    Destination = the MadMapper machine; interface and destination must match
+MADMAPPER SIDE
+  Preferences > OSC / MIDI
+    OSC in 8000, UDP, OSCQuery left at its default
+
+FIRST RUN
+  Menu > Test OSC sends /master/test_pattern,i,1, asks whether the pattern shows in
+  MadMapper, then switches it off again whatever you answer. If it shows: Build
+  macros. If not, the plugin lists the four usual causes in order.
+
+MACROS IT WRITES (12 fixed, 988-999)
+  988 MM KILL ALL    video/dmx/audio masters to 0, then /show/stop_all
+  989 MM GO          MadMapper's next cell in the working bank
+  990 MM BACK        the previous cell
+  991 MM PAUSE       pause on the current cell
+  992 MM STOP        the working bank's stop_all
+  993 MM NEXT TASK   /show/<bank>/tasks/start_next
+  994 MM PREV TASK   /show/<bank>/tasks/start_previous
+  995 MM TEST ON     /master/test_pattern,i,1
+  996 MM TEST OFF    /master/test_pattern,i,0
+  997 MM COND PLAY   Conductor-1 play_from_beginning
+  998 MM COND STOP   Conductor-1 stop
+  999 MM BLACK OFF   the three masters back to 1.000
+
+CUE MACROS (on demand, append-only)
+  Cues > New cue takes a name, a task (1-16) and a cue (1-32), picks the first free
+  number in the bank's block and keeps it for life:
+    T-0 -> 1001-1099   T-1 -> 1101-1199  ...  T-11 -> 2101-2199
+    any other bank name -> 2201+
+  1000 is swept by Clean but never written.
+
+RANGES AND OWNERSHIP
+  Clean/Build sweep 871-999 and 1001-2299. A macro counts as this plugin's only if
+  its command mentions MM_OSC, LUX_MM or LUX_CUE, or its label is one the plugin
+  generates. Anything else inside those ranges is reported by number and left alone.
+  883-987 is deliberately empty: a thirteenth master macro grows upward from 987.
+
+COMPATIBILITY
+  Old Lux Ae MM OSC 0.2.1 and Lux OSC Cues 0.1.5 macros keep firing: the plugin
+  answers to LUX_MM and LUX_CUE as well as MADMAPPER_OSC.
+
+ROOT CAUSE NOTES (why this shape)
+  MadMapper 6.2.2 exposes no /show/selected node, and by_name is empty on every
+  bank, so cues are addressed by NUMBER:
+    /show/<bank>/by_cell/task_<t>/cues_<c>/<verb>
+  Conductor-1 is a timeline, not a scene bank: it gets play and stop only.
+
+FILES
+  plugin/MadMapperOSC/madmapper_osc.lua   the plugin source (1504 lines)
+  plugin/MadMapperOSC.xml                 pool descriptor (import this one)
+  docs/MadMapper-OSC-v1.6-manual.pdf      the manual
+  docs/madmapper-osc.html                 the same manual as HTML
